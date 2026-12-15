@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1073
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.chocopsconfectionerymanufacturing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1073")
+  (:iri-base "https://itonami.cloud/ns/chocops-confectionery-manufacturing#")
+
+  (class :chocops-confectionery-manufacturing/RawMaterialIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:chocops-confectionery-manufacturing/DomainGovernedArtifact])
+    (:primary-key :chocops-confectionery-manufacturing/intakeId)
+    (:required [:chocops-confectionery-manufacturing/intakeId :chocops-confectionery-manufacturing/materialType :chocops-confectionery-manufacturing/originRegion :chocops-confectionery-manufacturing/gradeClassification :chocops-confectionery-manufacturing/weightKg :chocops-confectionery-manufacturing/moisturePercent :chocops-confectionery-manufacturing/cadmiumPpm])
+    (:invariant "Advisor recommendations must never directly control equipment; all recommendations flow through the Governor for enforcement")
+    (:meaning "Sealed LLM advisor providing process optimization and compliance recommendations within the confectionery manufacturing pipeline"))
+
+  (class :chocops-confectionery-manufacturing/ProcessPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:chocops-confectionery-manufacturing/DomainGovernedArtifact])
+    (:primary-key :chocops-confectionery-manufacturing/phaseId)
+    (:required [:chocops-confectionery-manufacturing/phaseId :chocops-confectionery-manufacturing/phaseName :chocops-confectionery-manufacturing/processTemperatureC :chocops-confectionery-manufacturing/durationMinutes :chocops-confectionery-manufacturing/particleSizeMicron :chocops-confectionery-manufacturing/viscosityPaS :chocops-confectionery-manufacturing/cocoaContentPercent :chocops-confectionery-manufacturing/intakeId :chocops-confectionery-manufacturing/decisionId])
+    (:invariant "Governor decisions are independent of advisor recommendations and cannot be overridden by the advisor")
+    (:meaning "Independent enforcement layer that validates, approves, holds, or rejects manufacturing operations based on food-safety and quality rules"))
+
+  (class :chocops-confectionery-manufacturing/FinishedProductBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:chocops-confectionery-manufacturing/DomainGovernedArtifact])
+    (:primary-key :chocops-confectionery-manufacturing/batchId)
+    (:required [:chocops-confectionery-manufacturing/batchId :chocops-confectionery-manufacturing/productType :chocops-confectionery-manufacturing/totalWeightKg :chocops-confectionery-manufacturing/allergenLabel :chocops-confectionery-manufacturing/shelfLifeDays :chocops-confectionery-manufacturing/productionDate :chocops-confectionery-manufacturing/complianceStatus :chocops-confectionery-manufacturing/phaseId])
+    (:invariant "Ledger entries are append-only and immutable; each entry references the hash of its predecessor")
+    (:meaning "Immutable, hash-chained ledger recording all state transitions, decisions, and actions for full traceability"))
+
+  (class :chocops-confectionery-manufacturing/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:chocops-confectionery-manufacturing/DomainGovernedArtifact])
+    (:primary-key :chocops-confectionery-manufacturing/decisionId)
+    (:required [:chocops-confectionery-manufacturing/decisionId :chocops-confectionery-manufacturing/decisionType :chocops-confectionery-manufacturing/governorRuleId :chocops-confectionery-manufacturing/confidenceScore :chocops-confectionery-manufacturing/decisionTimestamp :chocops-confectionery-manufacturing/auditLedgerHash :chocops-confectionery-manufacturing/decisionFinalized :chocops-confectionery-manufacturing/recommendationId :chocops-confectionery-manufacturing/ledgerEntryId])
+    (:invariant "No phase may proceed without a completed Governor decision for the preceding phase")
+    (:meaning "Coordinates the manufacturing pipeline from intake through molding following the itonami actor pattern (intake -> advise -> govern -> decide"))
+
+  (class :chocops-confectionery-manufacturing/AdvisorRecommendation
+    (:extends [:kotoba/Resource])
+    (:implements [:chocops-confectionery-manufacturing/DomainGovernedArtifact])
+    (:primary-key :chocops-confectionery-manufacturing/recommendationId)
+    (:required [:chocops-confectionery-manufacturing/recommendationId :chocops-confectionery-manufacturing/recommendationCategory :chocops-confectionery-manufacturing/targetPhase :chocops-confectionery-manufacturing/confidenceLevel :chocops-confectionery-manufacturing/recommendationTimestamp :chocops-confectionery-manufacturing/adopted])
+    (:invariant "No batch may be marked logistics-ready without passing all food-safety compliance checks")
+    (:meaning "Enforces allergen cross-contact labeling, cadmium limits, moisture content, and cocoa-content standards before batch release"))
+
+  (class :chocops-confectionery-manufacturing/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:chocops-confectionery-manufacturing/DomainGovernedArtifact])
+    (:primary-key :chocops-confectionery-manufacturing/ledgerEntryId)
+    (:required [:chocops-confectionery-manufacturing/ledgerEntryId :chocops-confectionery-manufacturing/eventType :chocops-confectionery-manufacturing/actorIdentity :chocops-confectionery-manufacturing/entryTimestamp :chocops-confectionery-manufacturing/previousHash :chocops-confectionery-manufacturing/entryHash :chocops-confectionery-manufacturing/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable, append-only record in the audit ledger capturing state transitions, decisions, and actions in the manufacturing coordination pipeline."))
+
+  (relation :chocops-confectionery-manufacturing/intakeFeedsPhase
+    (:from :chocops-confectionery-manufacturing/RawMaterialIntake)
+    (:to :chocops-confectionery-manufacturing/ProcessPhase)
+    (:foreign-key :chocops-confectionery-manufacturing/intakeId))
+
+  (relation :chocops-confectionery-manufacturing/phaseProducesBatch
+    (:from :chocops-confectionery-manufacturing/ProcessPhase)
+    (:to :chocops-confectionery-manufacturing/FinishedProductBatch)
+    (:foreign-key :chocops-confectionery-manufacturing/phaseId))
+
+  (relation :chocops-confectionery-manufacturing/governorReviewsDecision
+    (:from :chocops-confectionery-manufacturing/GovernorDecision)
+    (:to :chocops-confectionery-manufacturing/ProcessPhase)
+    (:foreign-key :chocops-confectionery-manufacturing/decisionId))
+
+  (relation :chocops-confectionery-manufacturing/advisorInfluencesGovernor
+    (:from :chocops-confectionery-manufacturing/AdvisorRecommendation)
+    (:to :chocops-confectionery-manufacturing/GovernorDecision)
+    (:foreign-key :chocops-confectionery-manufacturing/recommendationId))
+
+  (relation :chocops-confectionery-manufacturing/ledgerRecordsEvent
+    (:from :chocops-confectionery-manufacturing/AuditLedgerEntry)
+    (:to :chocops-confectionery-manufacturing/GovernorDecision)
+    (:foreign-key :chocops-confectionery-manufacturing/ledgerEntryId))
+
+  (action :chocops-confectionery-manufacturing/register-raw-material-intake
+    (:target :chocops-confectionery-manufacturing/RawMaterialIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new raw material delivery (cocoa-bean, sugar, or other) with inspection results and quality grading."))
+
+  (action :chocops-confectionery-manufacturing/initiate-process-phase
+    (:target :chocops-confectionery-manufacturing/ProcessPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Start a manufacturing phase (roasting, winnowing, conching, tempering, or molding) with specified process parameters."))
+
+  (action :chocops-confectionery-manufacturing/submit-governor-decision
+    (:target :chocops-confectionery-manufacturing/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an independent Chocolate Governor decision (approve, hold, reject, or request-approval) on a manufacturing operation."))
+
+  (action :chocops-confectionery-manufacturing/generate-advisor-recommendation
+    (:target :chocops-confectionery-manufacturing/AdvisorRecommendation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a sealed LLM advisor recommendation for process optimization, quality improvement, or compliance guidance."))
+
+  (action :chocops-confectionery-manufacturing/finalize-finished-product-batch
+    (:target :chocops-confectionery-manufacturing/FinishedProductBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a finished product batch as compliance-verified and logistics-ready with full allergen labeling."))
+
+  (action :chocops-confectionery-manufacturing/append-audit-ledger-entry
+    (:target :chocops-confectionery-manufacturing/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable entry to the append-only audit ledger capturing a state transition or decision."))
+
+)
