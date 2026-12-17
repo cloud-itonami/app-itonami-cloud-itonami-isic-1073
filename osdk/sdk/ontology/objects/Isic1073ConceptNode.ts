@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RawMaterialIntake } from './RawMaterialIntake.js';
-import type { FinishedProductBatch } from './FinishedProductBatch.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isic1073SchemeEntry } from './Isic1073SchemeEntry.js';
+import type { Isic1073CrosswalkEdge } from './Isic1073CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,55 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcessPhase {
+export namespace Isic1073ConceptNode {
   export type PropertyKeys =
-    | 'cocoaContentPercent'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionId'
-    | 'durationMinutes'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeId'
-    | 'particleSizeMicron'
-    | 'phaseId'
-    | 'phaseName'
-    | 'processTemperatureC'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'viscosityPaS';
+    | 'validationDigest';
 
   export interface Links {
-    readonly batches: FinishedProductBatch.ObjectSet;
-    readonly governorDecisions: $SingleLinkAccessor<GovernorDecision>;
-    readonly sourceIntakes: $SingleLinkAccessor<RawMaterialIntake>;
+    readonly crosswalkEdges: Isic1073CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1073SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CocoaContentPercent'
+     *   display name: 'CanonicalLabel'
      */
-    readonly cocoaContentPercent: $PropType['double'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DurationMinutes'
-     */
-    readonly durationMinutes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -87,33 +91,33 @@ export namespace ProcessPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'HierarchyDepth'
      */
-    readonly intakeId: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticleSizeMicron'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly particleSizeMicron: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly phaseId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessTemperatureC'
+     *   display name: 'SchemeEntryId'
      */
-    readonly processTemperatureC: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,44 +130,38 @@ export namespace ProcessPhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ViscosityPaS'
-     */
-    readonly viscosityPaS: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcessPhase, ProcessPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1073ConceptNode, Isic1073ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessPhase.Props = keyof ProcessPhase.Props,
-  > = $Osdk.Instance<ProcessPhase, OPTIONS, K>;
+    K extends keyof Isic1073ConceptNode.Props = keyof Isic1073ConceptNode.Props,
+  > = $Osdk.Instance<Isic1073ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcessPhase.Props = keyof ProcessPhase.Props,
+    K extends keyof Isic1073ConceptNode.Props = keyof Isic1073ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcessPhase extends $ObjectTypeDefinition {
+export interface Isic1073ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcessPhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'Isic1073ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcessPhase.ObjectSet;
-    props: ProcessPhase.Props;
-    linksType: ProcessPhase.Links;
-    strictProps: ProcessPhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'ProcessPhase';
-    description: 'A discrete manufacturing phase (roasting, winnowing, conching, tempering, molding) with its parameters, duration, and completion status.';
-    displayName: 'Process Phase';
+    objectSet: Isic1073ConceptNode.ObjectSet;
+    props: Isic1073ConceptNode.Props;
+    linksType: Isic1073ConceptNode.Links;
+    strictProps: Isic1073ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1073ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1073 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,44 +169,49 @@ export interface ProcessPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batches: $ObjectMetadata.Link<FinishedProductBatch, true>;
-      governorDecisions: $ObjectMetadata.Link<GovernorDecision, false>;
-      sourceIntakes: $ObjectMetadata.Link<RawMaterialIntake, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1073CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1073SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CocoaContentPercent'
+       *   display name: 'CanonicalLabel'
        */
-      cocoaContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DurationMinutes'
-       */
-      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,33 +233,33 @@ export interface ProcessPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'HierarchyDepth'
        */
-      intakeId: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticleSizeMicron'
+       *   display name: 'OntologyVerificationState'
        */
-      particleSizeMicron: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'ParentConceptCode'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessTemperatureC'
+       *   display name: 'SchemeEntryId'
        */
-      processTemperatureC: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -269,28 +272,22 @@ export interface ProcessPhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ViscosityPaS'
-       */
-      viscosityPaS: $PropertyDef<'double', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcessPhase';
+    rid: 'ri.Isic1073ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcessPhase = {
+export const Isic1073ConceptNode = {
   type: 'object',
-  apiName: 'ProcessPhase',
+  apiName: 'Isic1073ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcessPhase',
+    rid: 'ri.Isic1073ConceptNode',
   },
-} satisfies ProcessPhase & { internalDoNotUseMetadata: { rid: string } } as ProcessPhase;
+} satisfies Isic1073ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1073ConceptNode;

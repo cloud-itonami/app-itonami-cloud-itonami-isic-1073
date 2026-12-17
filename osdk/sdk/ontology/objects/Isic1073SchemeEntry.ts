@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessPhase } from './ProcessPhase.js';
+import type { Isic1073ConceptNode } from './Isic1073ConceptNode.js';
+import type { Isic1073Receipt } from './Isic1073Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,46 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FinishedProductBatch {
+export namespace Isic1073SchemeEntry {
   export type PropertyKeys =
-    | 'allergenLabel'
-    | 'batchId'
-    | 'complianceStatus'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'phaseId'
-    | 'productionDate'
-    | 'productType'
-    | 'shelfLifeDays'
-    | 'totalWeightKg'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourcePhases: $SingleLinkAccessor<ProcessPhase>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic1073ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic1073Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllergenLabel'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly allergenLabel: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceStatus'
+     *   display name: 'CodebookDigest'
      */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,33 +88,33 @@ export namespace FinishedProductBatch {
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly productionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductType'
+     *   display name: 'RevisionLabel'
      */
-    readonly productType: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShelfLifeDays'
+     *   display name: 'SchemeCode'
      */
-    readonly shelfLifeDays: $PropType['integer'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWeightKg'
+     *   display name: 'SchemeEntryId'
      */
-    readonly totalWeightKg: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -124,35 +130,35 @@ export namespace FinishedProductBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FinishedProductBatch, FinishedProductBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1073SchemeEntry, Isic1073SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishedProductBatch.Props = keyof FinishedProductBatch.Props,
-  > = $Osdk.Instance<FinishedProductBatch, OPTIONS, K>;
+    K extends keyof Isic1073SchemeEntry.Props = keyof Isic1073SchemeEntry.Props,
+  > = $Osdk.Instance<Isic1073SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishedProductBatch.Props = keyof FinishedProductBatch.Props,
+    K extends keyof Isic1073SchemeEntry.Props = keyof Isic1073SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FinishedProductBatch extends $ObjectTypeDefinition {
+export interface Isic1073SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FinishedProductBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isic1073SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FinishedProductBatch.ObjectSet;
-    props: FinishedProductBatch.Props;
-    linksType: FinishedProductBatch.Links;
-    strictProps: FinishedProductBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'FinishedProductBatch';
-    description: 'A completed batch of confectionery product ready for packaging and logistics, with full traceability and compliance attributes.';
-    displayName: 'Finished Product Batch';
+    objectSet: Isic1073SchemeEntry.ObjectSet;
+    props: Isic1073SchemeEntry.Props;
+    linksType: Isic1073SchemeEntry.Links;
+    strictProps: Isic1073SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic1073SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-1073).';
+    displayName: 'ISIC-1073 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,36 +166,39 @@ export interface FinishedProductBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourcePhases: $ObjectMetadata.Link<ProcessPhase, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic1073ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic1073Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AllergenLabel'
+       *   display name: 'CanonicalParentScheme'
        */
-      allergenLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceStatus'
+       *   display name: 'CodebookDigest'
        */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,33 +226,33 @@ export interface FinishedProductBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      productionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductType'
+       *   display name: 'RevisionLabel'
        */
-      productType: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShelfLifeDays'
+       *   display name: 'SchemeCode'
        */
-      shelfLifeDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWeightKg'
+       *   display name: 'SchemeEntryId'
        */
-      totalWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +266,21 @@ export interface FinishedProductBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FinishedProductBatch';
+    rid: 'ri.Isic1073SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FinishedProductBatch = {
+export const Isic1073SchemeEntry = {
   type: 'object',
-  apiName: 'FinishedProductBatch',
+  apiName: 'Isic1073SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FinishedProductBatch',
+    rid: 'ri.Isic1073SchemeEntry',
   },
-} satisfies FinishedProductBatch & { internalDoNotUseMetadata: { rid: string } } as FinishedProductBatch;
+} satisfies Isic1073SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic1073SchemeEntry;
