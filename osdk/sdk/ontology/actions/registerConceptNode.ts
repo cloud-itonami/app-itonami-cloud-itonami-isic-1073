@@ -8,25 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace finalizeFinishedProductBatch {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allergenLabel: {
-      displayName: 'AllergenLabel';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    batchId: {
-      displayName: 'BatchId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    complianceStatus: {
-      displayName: 'ComplianceStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -53,35 +59,35 @@ export namespace finalizeFinishedProductBatch {
       nullable: false;
       type: 'string';
     };
-    phaseId: {
-      displayName: 'PhaseId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    productionDate: {
-      displayName: 'ProductionDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    productType: {
-      displayName: 'ProductType';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    shelfLifeDays: {
-      displayName: 'ShelfLifeDays';
-      multiplicity: false;
-      nullable: true;
       type: 'integer';
     };
-    totalWeightKg: {
-      displayName: 'TotalWeightKg';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,14 +104,16 @@ export namespace finalizeFinishedProductBatch {
   };
 
   /**
-   * Mark a finished product batch as compliance-verified and logistics-ready with full allergen labeling.
+   * Deterministically register a ISIC-1073 concept node from the official codebook.
    */
   export interface Params {
-    readonly allergenLabel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly batchId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly complianceStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -115,15 +123,15 @@ export namespace finalizeFinishedProductBatch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly phaseId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly productionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly productType: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shelfLifeDays?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalWeightKg: ActionParam.PrimitiveType<'double'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace finalizeFinishedProductBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a finished product batch as compliance-verified and logistics-ready with full allergen labeling.
+     * Deterministically register a ISIC-1073 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: finalizeFinishedProductBatch.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<finalizeFinishedProductBatch.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark a finished product batch as compliance-verified and logistics-ready with full allergen labeling.
+ * Deterministically register a ISIC-1073 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} allergenLabel
- * @param {ActionParam.PrimitiveType<"string">} batchId
- * @param {ActionParam.PrimitiveType<"string">} [complianceStatus]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [phaseId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [productionDate]
- * @param {ActionParam.PrimitiveType<"string">} productType
- * @param {ActionParam.PrimitiveType<"integer">} [shelfLifeDays]
- * @param {ActionParam.PrimitiveType<"double">} totalWeightKg
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface finalizeFinishedProductBatch extends ActionDefinition<finalizeFinishedProductBatch.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'finalizeFinishedProductBatch';
-    description: 'Mark a finished product batch as compliance-verified and logistics-ready with full allergen labeling.';
-    displayName: 'Finalize Finished Product Batch';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-1073 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      FinishedProductBatch: {
+      Isic1073ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: finalizeFinishedProductBatch.ParamsDefinition;
-    rid: 'ri.action.finalize-finished-product-batch';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'finalize-finished-product-batch';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: finalizeFinishedProductBatch.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'finalizeFinishedProductBatch';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'finalize-finished-product-batch';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const finalizeFinishedProductBatch: finalizeFinishedProductBatch = {
-  apiName: 'finalizeFinishedProductBatch',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'finalize-finished-product-batch',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

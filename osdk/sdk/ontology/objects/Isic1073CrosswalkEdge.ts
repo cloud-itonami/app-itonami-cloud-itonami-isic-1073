@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessPhase } from './ProcessPhase.js';
+import type { Isic1073ConceptNode } from './Isic1073ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RawMaterialIntake {
+export namespace Isic1073CrosswalkEdge {
   export type PropertyKeys =
-    | 'cadmiumPpm'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'gradeClassification'
-    | 'intakeId'
-    | 'materialType'
-    | 'moisturePercent'
-    | 'originRegion'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'weightKg';
+    | 'validationDigest';
 
   export interface Links {
-    readonly phases: ProcessPhase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1073ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CadmiumPpm'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cadmiumPpm: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,33 +82,33 @@ export namespace RawMaterialIntake {
     /**
      *   property status: active
      *
-     *   display name: 'GradeClassification'
+     *   display name: 'MappingRelation'
      */
-    readonly gradeClassification: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoisturePercent'
+     *   display name: 'TargetConceptCode'
      */
-    readonly moisturePercent: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginRegion'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly originRegion: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,44 +121,38 @@ export namespace RawMaterialIntake {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WeightKg'
-     */
-    readonly weightKg: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RawMaterialIntake, RawMaterialIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1073CrosswalkEdge, Isic1073CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialIntake.Props = keyof RawMaterialIntake.Props,
-  > = $Osdk.Instance<RawMaterialIntake, OPTIONS, K>;
+    K extends keyof Isic1073CrosswalkEdge.Props = keyof Isic1073CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1073CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialIntake.Props = keyof RawMaterialIntake.Props,
+    K extends keyof Isic1073CrosswalkEdge.Props = keyof Isic1073CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RawMaterialIntake extends $ObjectTypeDefinition {
+export interface Isic1073CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RawMaterialIntake';
-  primaryKeyApiName: 'intakeId';
+  apiName: 'Isic1073CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RawMaterialIntake.ObjectSet;
-    props: RawMaterialIntake.Props;
-    linksType: RawMaterialIntake.Links;
-    strictProps: RawMaterialIntake.StrictProps;
-    requiredProps: 'intakeId';
-    apiName: 'RawMaterialIntake';
-    description: 'A record of cocoa-bean, sugar, or other raw-material delivery to the confectionery plant, including origin, grade, and inspection results.';
-    displayName: 'Raw Material Intake';
+    objectSet: Isic1073CrosswalkEdge.ObjectSet;
+    props: Isic1073CrosswalkEdge.Props;
+    linksType: Isic1073CrosswalkEdge.Links;
+    strictProps: Isic1073CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1073CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1073 concepts to external registries.';
+    displayName: 'ISIC-1073 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,42 @@ export interface RawMaterialIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phases: $ObjectMetadata.Link<ProcessPhase, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic1073ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'intakeId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CadmiumPpm'
+       *   display name: 'CanonicalTargetId'
        */
-      cadmiumPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +217,33 @@ export interface RawMaterialIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GradeClassification'
+       *   display name: 'MappingRelation'
        */
-      gradeClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeId'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'RepositoryAnchorId'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoisturePercent'
+       *   display name: 'TargetConceptCode'
        */
-      moisturePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginRegion'
+       *   display name: 'TargetSchemeCode'
        */
-      originRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,28 +256,22 @@ export interface RawMaterialIntake extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WeightKg'
-       */
-      weightKg: $PropertyDef<'double', 'nullable', 'single'>;
     };
-    rid: 'ri.RawMaterialIntake';
+    rid: 'ri.Isic1073CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'intakeId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RawMaterialIntake = {
+export const Isic1073CrosswalkEdge = {
   type: 'object',
-  apiName: 'RawMaterialIntake',
+  apiName: 'Isic1073CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'intakeId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RawMaterialIntake',
+    rid: 'ri.Isic1073CrosswalkEdge',
   },
-} satisfies RawMaterialIntake & { internalDoNotUseMetadata: { rid: string } } as RawMaterialIntake;
+} satisfies Isic1073CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1073CrosswalkEdge;

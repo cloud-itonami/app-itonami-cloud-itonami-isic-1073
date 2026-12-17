@@ -1,23 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  finalizeFinishedProductBatch,
-  generateAdvisorRecommendation,
-  initiateProcessPhase,
-  registerRawMaterialIntake,
-  submitGovernorDecision,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdvisorRecommendation,
-  AuditLedgerEntry,
-  FinishedProductBatch,
-  GovernorDecision,
-  ProcessPhase,
-  RawMaterialIntake,
+  RepositoryAnchor,
+  Isic1073ConceptNode,
+  Isic1073CrosswalkEdge,
+  Isic1073Receipt,
+  Isic1073SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
